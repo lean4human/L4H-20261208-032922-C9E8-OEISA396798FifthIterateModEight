@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-032922-C9E8-OEISA396798FifthIterateModEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(X)=\\sum_{n\\ge 1} a_nX^n\\in\\mathbb Z[[X]]$ be the unique series with zero constant term satisfying\n$$\nA(X)=X+A^{\\circ 4}(X)\\,A^{\\circ 5}(X).\n$$\nProve that the coefficient $[X^n]A^{\\circ 5}(X)$ has residues $5,1,1,5$ modulo $8$, in that order and repeating from $n=2$. Equivalently, for every integer $j\\ge0$, the degrees $4j+2,4j+3,4j+4,4j+5$ have residues $5,1,1,5$, respectively.",
+          "title": "OEIS A396798 and its fifth compositional iterate modulo 8",
+          "value": "The four residues determine every positive-degree coefficient of the fifth iterate beyond its linear term modulo 8, even though the defining series is given recursively."
+        },
+        "zh": {
+          "statement": "设 $A(X)=\\sum_{n\\ge 1}a_nX^n\\in\\mathbb Z[[X]]$ 是满足下式且常数项为零的唯一形式幂级数。\n$$\nA(X)=X+A^{\\circ 4}(X)\\,A^{\\circ 5}(X).\n$$\n证明对所有 $n>1$，$[X^n]A^{\\circ 5}(X)$ 除以 $8$ 的余数从 $n=2$ 起按 $5,1,1,5$ 循环。等价地，对每个整数 $j\\ge0$，次数 $4j+2,4j+3,4j+4,4j+5$ 的余数依次为 $5,1,1,5$。",
+          "title": "OEIS A396798 的第五次复合迭代系数模 8",
+          "value": "这四个余数确定递归定义的幂级数在第五次复合迭代后、一次项以上的全部系数模 8 的值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "The %C clause for the fifth iterate, “repeating (mod 8) for n > 1”, and %F, first paragraph and (1.a).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the fifth-iterate conjecture in June 2026. The October 2026 preprint by Dev D. Goyal proves it in Corollary 3.2 and §4.4, and lists its own Lean formalization in §5. The preprint credits its proof strategy and Lean implementation to ChatGPT under Goyal’s direction and reports verification by Claude. At the cited revision TrureTuring proves the same statement via elimination using the fourth and eighth iterates. The Lean4Human adapter invokes that TrureTuring theorem.",
+        "revision": "203c60104bad7334830d6957d782b5af932bd3e8",
+        "sha256": "e6e2354ade4af693f9e6e54b6c525302525d0d615fcdb43e08e459b6ce6631df"
+      },
+      "state": "preparing",
+      "target_digest": "bcccbdc72ae95b6ec598b35c3a5ff732266fc9ebcd135522558349876217d7df"
+    }
+  }
 }
