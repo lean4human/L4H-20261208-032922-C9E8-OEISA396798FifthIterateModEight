@@ -24,6 +24,30 @@
           "value": "这四个余数确定递归定义的幂级数在第五次复合迭代后、一次项以上的全部系数模 8 的值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first covered degree is 2. Degrees 2, 3, 4 and 5 give 5, 1, 1 and 5. The coefficient of degree 1 is outside the quantifier, as is degree 0. At any n > 1, n−2 is a natural number with ordinary remainder modulo 4.",
+        "correspondence": {
+          "conclusion": "For every n > 1, 8 divides the integer coefficient of the fifth iterate minus 5 when (n−2) mod 4 is 0 or 3 and minus 1 when the remainder is 1 or 2.",
+          "correspondence": "The zero-constant integral solution is uniquely determined by the recurrence. Putting k = 5 into Goyal’s Corollary 3.2 gives 5^(n−1) plus 4 when n is 0 or 1 modulo 4. Since 5² is 1 modulo 8, this yields the four stated residues at n = 4j+2, 4j+3, 4j+4 and 4j+5. Divisibility of the difference expresses the same congruence over ℤ.",
+          "definitions": "The Lean recursion sets the zeroth iterate to X and substitutes A into the previous iterate at each successor. The step is X plus the product of iterates 4 and 5. The coefficient of degree n of the source series comes from applying this step n+1 times to zero.",
+          "hypotheses": "The coefficient ring is ℤ. The series is ordinary and formal. The degree n is natural and n > 1. The cycle index j is any nonnegative integer. The step sends zero-constant series to zero-constant series and improves agreement below degree d to agreement below degree d+1. The stabilization defines a fixed point, and any zero-constant fixed point agrees with it in every degree. Its linear coefficient is 1 by the defining equation, so it lies in the normalized class of Lemma 4.1.",
+          "reviewer": "site-review-5h1hn5UyLQ0qmnVorRvJLWNdJQ9iZbadtyfyfs4dKrs",
+          "scope": "Paul D. Hanna proposed the fifth-iterate congruence in OEIS A396798 in June 2026. Dev D. Goyal’s October 2026 preprint records a complete solution in Corollary 3.2, page 7, and §4.4, page 10, and a companion formalization in §5, page 12. About this paper, page 13, credits ChatGPT with the proof strategy and Lean code under Goyal’s direction, and Claude Opus 5.5 with verification. The pinned TrureTuring proof derives the congruence by eliminating the source series using the fourth and eighth iterates modulo 8. The Lean4Human proof invokes that declaration by definitional equality.",
+          "source_statement": "OEIS A396798 revision 19, the fifth-iterate %C clause and %F formula (1.a), supported by Goyal’s Corollary 3.2."
+        },
+        "dependencies": "The frozen target imports Mathlib PowerSeries.Substitution and integer ring definitions. Lean 4.35.0 checked the independent fixed-point and period witnesses and compiled the complete proof invoking D5.S1.Recurrence.Residue.IterateProductFourFiveFifthModEight.result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+        "domains": "The coefficient ring is ℤ. The series is ordinary and formal. The degree n is natural and n > 1. The cycle index j is any nonnegative integer.",
+        "evidence": {
+          "audit_sha256": "347a0161461baf3d472f61ef7675e44feedd1b93b55a7d9bc7d91f40727c3bbd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3f9793292afef957a4964f31718175905d0792c109b0fb64ef7c2cd8fe2b7a98"
+        },
+        "nonvacuity": "The step sends zero-constant series to zero-constant series and improves agreement below degree d to agreement below degree d+1. The stabilization defines a fixed point, and any zero-constant fixed point agrees with it in every degree. Its linear coefficient is 1 by the defining equation, so it lies in the normalized class of Lemma 4.1.",
+        "preparer": "site-publication-203c60104bad7334830d6957d782b5af932bd3e8",
+        "reviewer": "site-review-5h1hn5UyLQ0qmnVorRvJLWNdJQ9iZbadtyfyfs4dKrs",
+        "source_sha256": "e6e2354ade4af693f9e6e54b6c525302525d0d615fcdb43e08e459b6ce6631df",
+        "target_digest": "bcccbdc72ae95b6ec598b35c3a5ff732266fc9ebcd135522558349876217d7df"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "203c60104bad7334830d6957d782b5af932bd3e8",
         "sha256": "e6e2354ade4af693f9e6e54b6c525302525d0d615fcdb43e08e459b6ce6631df"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bcccbdc72ae95b6ec598b35c3a5ff732266fc9ebcd135522558349876217d7df"
     }
   }

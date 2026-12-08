@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(X)=\\sum_{n\\ge 1} a_nX^n\\in\\mathbb Z[[X]]$ be the unique series with zero constant term satisfying\n$$\nA(X)=X+A^{\\circ 4}(X)\\,A^{\\circ 5}(X).\n$$",
+      "id": "series-fixed-point",
+      "lean_fragment": "/-- The zeroth compositional iterate is X. Each successor substitutes A for X. -/\nnoncomputable def A396798.iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => X\n  | k + 1 => (A396798.iterate A k).subst A\n\n/-- The right-hand side of OEIS A396798, formula (1.a). -/\nnoncomputable def A396798.step (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  X + A396798.iterate A 4 * A396798.iterate A 5\n\n/-- The integral fixed point, taking each coefficient after it has stabilized. -/\nnoncomputable def A396798.series : PowerSeries ℤ :=\n  mk fun n => coeff n (A396798.step^[n + 1] 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the coefficient $[X^n]A^{\\circ 5}(X)$ has residues $5,1,1,5$ modulo $8$, in that order and repeating from $n=2$. Equivalently, for every integer $j\\ge0$, the degrees $4j+2,4j+3,4j+4,4j+5$ have residues $5,1,1,5$, respectively.",
+      "id": "fifth-iterate-congruence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n →\n    (8 : ℤ) ∣ coeff n (A396798.iterate A396798.series 5) -\n      (if (n - 2) % 4 = 0 ∨ (n - 2) % 4 = 3 then (5 : ℤ) else 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-203c60104bad7334830d6957d782b5af932bd3e8",
+  "reading": {
+    "en": {
+      "contribution": "The registered statement gives the exact four-term residue pattern modulo 8 for the fifth compositional iterate of the unique integral series.",
+      "credit": "Paul D. Hanna proposed the fifth-iterate congruence in OEIS A396798 in June 2026. Dev D. Goyal’s October 2026 preprint records a complete solution in Corollary 3.2, page 7, and §4.4, page 10, and a companion formalization in §5, page 12. About this paper, page 13, credits ChatGPT with the proof strategy and Lean code under Goyal’s direction, and Claude Opus 5.5 with verification. The pinned TrureTuring proof derives the congruence by eliminating the source series using the fourth and eighth iterates modulo 8. The Lean4Human proof invokes that declaration by definitional equality.",
+      "motivation": "The defining equation substitutes the unknown series into itself. The repeating block determines every coefficient residue of its fifth iterate from degree two.",
+      "statement": "Let $A(X)=\\sum_{n\\ge 1} a_nX^n\\in\\mathbb Z[[X]]$ be the unique series with zero constant term satisfying\n$$\nA(X)=X+A^{\\circ 4}(X)\\,A^{\\circ 5}(X).\n$$\nProve that the coefficient $[X^n]A^{\\circ 5}(X)$ has residues $5,1,1,5$ modulo $8$, in that order and repeating from $n=2$. Equivalently, for every integer $j\\ge0$, the degrees $4j+2,4j+3,4j+4,4j+5$ have residues $5,1,1,5$, respectively.",
+      "title": "OEIS A396798 and its fifth compositional iterate modulo 8"
+    },
+    "zh": {
+      "contribution": "题目给出唯一整系数形式幂级数的第五次复合迭代从二次项起模 8 的四项余数循环。",
+      "credit": "Paul D. Hanna 于 2026 年 6 月在 OEIS A396798 提出本猜想。Dev D. Goyal 的 2026 年 10 月预印本在推论 3.2 和第 4.4 节证明本题，在第 5 节登记配套 Lean 证明。第 13 页记载由 Goyal 指导、ChatGPT 给出证明和 Lean 代码，Claude Opus 5.5 执行复核。固定版 TrureTuring 使用第四和第八次迭代消元，Lean4Human 直接引用该声明。",
+      "motivation": "方程以复合迭代定义未知幂级数。四项循环确定第五次迭代从二次项起的全部系数余数。",
+      "statement": "设 $A(X)=\\sum_{n\\ge 1}a_nX^n\\in\\mathbb Z[[X]]$ 是满足下式且常数项为零的唯一形式幂级数。\n$$\nA(X)=X+A^{\\circ 4}(X)\\,A^{\\circ 5}(X).\n$$\n证明对所有 $n>1$，$[X^n]A^{\\circ 5}(X)$ 除以 $8$ 的余数从 $n=2$ 起按 $5,1,1,5$ 循环。等价地，对每个整数 $j\\ge0$，次数 $4j+2,4j+3,4j+4,4j+5$ 的余数依次为 $5,1,1,5$。",
+      "title": "OEIS A396798 的第五次复合迭代系数模 8"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-032922-C9E8-OEISA396798FifthIterateModEight",
+  "review_scope": {
+    "boundary_cases": "The first covered degree is 2. Degrees 2, 3, 4 and 5 give 5, 1, 1 and 5. The coefficient of degree 1 is outside the quantifier, as is degree 0. At any n > 1, n−2 is a natural number with ordinary remainder modulo 4.",
+    "correspondence": {
+      "conclusion": "For every n > 1, 8 divides the integer coefficient of the fifth iterate minus 5 when (n−2) mod 4 is 0 or 3 and minus 1 when the remainder is 1 or 2.",
+      "correspondence": "The zero-constant integral solution is uniquely determined by the recurrence. Putting k = 5 into Goyal’s Corollary 3.2 gives 5^(n−1) plus 4 when n is 0 or 1 modulo 4. Since 5² is 1 modulo 8, this yields the four stated residues at n = 4j+2, 4j+3, 4j+4 and 4j+5. Divisibility of the difference expresses the same congruence over ℤ.",
+      "definitions": "The Lean recursion sets the zeroth iterate to X and substitutes A into the previous iterate at each successor. The step is X plus the product of iterates 4 and 5. The coefficient of degree n of the source series comes from applying this step n+1 times to zero.",
+      "hypotheses": "The coefficient ring is ℤ. The series is ordinary and formal. The degree n is natural and n > 1. The cycle index j is any nonnegative integer. The step sends zero-constant series to zero-constant series and improves agreement below degree d to agreement below degree d+1. The stabilization defines a fixed point, and any zero-constant fixed point agrees with it in every degree. Its linear coefficient is 1 by the defining equation, so it lies in the normalized class of Lemma 4.1.",
+      "reviewer": "site-review-5h1hn5UyLQ0qmnVorRvJLWNdJQ9iZbadtyfyfs4dKrs",
+      "scope": "Paul D. Hanna proposed the fifth-iterate congruence in OEIS A396798 in June 2026. Dev D. Goyal’s October 2026 preprint records a complete solution in Corollary 3.2, page 7, and §4.4, page 10, and a companion formalization in §5, page 12. About this paper, page 13, credits ChatGPT with the proof strategy and Lean code under Goyal’s direction, and Claude Opus 5.5 with verification. The pinned TrureTuring proof derives the congruence by eliminating the source series using the fourth and eighth iterates modulo 8. The Lean4Human proof invokes that declaration by definitional equality.",
+      "source_statement": "OEIS A396798 revision 19, the fifth-iterate %C clause and %F formula (1.a), supported by Goyal’s Corollary 3.2."
+    },
+    "dependencies": "The frozen target imports Mathlib PowerSeries.Substitution and integer ring definitions. Lean 4.35.0 checked the independent fixed-point and period witnesses and compiled the complete proof invoking D5.S1.Recurrence.Residue.IterateProductFourFiveFifthModEight.result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+    "domains": "The coefficient ring is ℤ. The series is ordinary and formal. The degree n is natural and n > 1. The cycle index j is any nonnegative integer.",
+    "nonvacuity": "The step sends zero-constant series to zero-constant series and improves agreement below degree d to agreement below degree d+1. The stabilization defines a fixed point, and any zero-constant fixed point agrees with it in every degree. Its linear coefficient is 1 by the defining equation, so it lies in the normalized class of Lemma 4.1.",
+    "preparer": "site-publication-203c60104bad7334830d6957d782b5af932bd3e8",
+    "reviewer": "site-review-5h1hn5UyLQ0qmnVorRvJLWNdJQ9iZbadtyfyfs4dKrs",
+    "source_sha256": "e6e2354ade4af693f9e6e54b6c525302525d0d615fcdb43e08e459b6ce6631df",
+    "target_digest": "bcccbdc72ae95b6ec598b35c3a5ff732266fc9ebcd135522558349876217d7df"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "The %C clause for the fifth iterate, “repeating (mod 8) for n > 1”, and %F, first paragraph and (1.a).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the fifth-iterate conjecture in June 2026. The October 2026 preprint by Dev D. Goyal proves it in Corollary 3.2 and §4.4, and lists its own Lean formalization in §5. The preprint credits its proof strategy and Lean implementation to ChatGPT under Goyal’s direction and reports verification by Claude. At the cited revision TrureTuring proves the same statement via elimination using the fourth and eighth iterates. The Lean4Human adapter invokes that TrureTuring theorem.",
+    "revision": "203c60104bad7334830d6957d782b5af932bd3e8",
+    "sha256": "e6e2354ade4af693f9e6e54b6c525302525d0d615fcdb43e08e459b6ce6631df"
+  },
+  "source_digest": "e6e2354ade4af693f9e6e54b6c525302525d0d615fcdb43e08e459b6ce6631df",
+  "sources": {
+    "README.md": {
+      "sha256": "e6e2354ade4af693f9e6e54b6c525302525d0d615fcdb43e08e459b6ce6631df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\nimport Mathlib.Algebra.Ring.Int.Defs\n\nopen PowerSeries\n\n/-- The zeroth compositional iterate is X. Each successor substitutes A for X. -/\nnoncomputable def A396798.iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => X\n  | k + 1 => (A396798.iterate A k).subst A\n\n/-- The right-hand side of OEIS A396798, formula (1.a). -/\nnoncomputable def A396798.step (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  X + A396798.iterate A 4 * A396798.iterate A 5\n\n/-- The integral fixed point, taking each coefficient after it has stabilized. -/\nnoncomputable def A396798.series : PowerSeries ℤ :=\n  mk fun n => coeff n (A396798.step^[n + 1] 0)\n\n/-- The fifth compositional iterate has residues 5, 1, 1, 5 from degree two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n →\n    (8 : ℤ) ∣ coeff n (A396798.iterate A396798.series 5) -\n      (if (n - 2) % 4 = 0 ∨ (n - 2) % 4 = 3 then (5 : ℤ) else 1)\n",
+    "state": "preparing",
+    "target_digest": "bcccbdc72ae95b6ec598b35c3a5ff732266fc9ebcd135522558349876217d7df"
+  },
+  "target_id": "proposition"
+}
