@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero seed and every approximant have constant coefficient 0. The fixed-point equation forces the linear coefficient 1.",
+      "clause": "series-fixed-point",
+      "conclusion": "The step sends zero-constant series to zero-constant series and improves agreement below degree d to agreement below degree d+1. The stabilization defines a fixed point, and any zero-constant fixed point agrees with it in every degree. Its linear coefficient is 1 by the defining equation, so it lies in the normalized class of Lemma 4.1.",
+      "definitions": "The Lean recursion sets the zeroth iterate to X and substitutes A into the previous iterate at each successor. The step is X plus the product of iterates 4 and 5. The coefficient of degree n of the source series comes from applying this step n+1 times to zero.",
+      "dependencies": "The frozen target imports Mathlib PowerSeries.Substitution and integer ring definitions. Lean 4.35.0 checked the independent fixed-point and period witnesses and compiled the complete proof invoking D5.S1.Recurrence.Residue.IterateProductFourFiveFifthModEight.result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+      "hypotheses": "The selected series has zero constant coefficient and satisfies the self-referential equation.",
+      "nonvacuity": "The step sends zero-constant series to zero-constant series and improves agreement below degree d to agreement below degree d+1. The stabilization defines a fixed point, and any zero-constant fixed point agrees with it in every degree. Its linear coefficient is 1 by the defining equation, so it lies in the normalized class of Lemma 4.1.",
+      "quantifiers": "The series is over ℤ and each coefficient is indexed by its natural degree.",
+      "scope_and_credit": "Paul D. Hanna proposed the fifth-iterate congruence in OEIS A396798 in June 2026. Dev D. Goyal’s October 2026 preprint records a complete solution in Corollary 3.2, page 7, and §4.4, page 10, and a companion formalization in §5, page 12. About this paper, page 13, credits ChatGPT with the proof strategy and Lean code under Goyal’s direction, and Claude Opus 5.5 with verification. The pinned TrureTuring proof derives the congruence by eliminating the source series using the fourth and eighth iterates modulo 8. The Lean4Human proof invokes that declaration by definitional equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first covered degree is 2. Degrees 2, 3, 4 and 5 give 5, 1, 1 and 5. The coefficient of degree 1 is outside the quantifier, as is degree 0. At any n > 1, n−2 is a natural number with ordinary remainder modulo 4.",
+      "clause": "fifth-iterate-congruence",
+      "conclusion": "For every n > 1, 8 divides the integer coefficient of the fifth iterate minus 5 when (n−2) mod 4 is 0 or 3 and minus 1 when the remainder is 1 or 2.",
+      "definitions": "The coefficient is from the fifth compositional iterate. Integer divisibility of its difference from the displayed residue expresses equality modulo 8.",
+      "dependencies": "The frozen target imports Mathlib PowerSeries.Substitution and integer ring definitions. Lean 4.35.0 checked the independent fixed-point and period witnesses and compiled the complete proof invoking D5.S1.Recurrence.Residue.IterateProductFourFiveFifthModEight.result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+      "hypotheses": "The coefficient ring is ℤ. The series is ordinary and formal. The degree n is natural and n > 1. The cycle index j is any nonnegative integer.",
+      "nonvacuity": "The fixed-point series exists and the quantifier includes degree 2. The compiled period witness covers every j, including j=0.",
+      "quantifiers": "Every natural n strictly above 1, equivalently every block with natural j and its four degrees.",
+      "scope_and_credit": "Paul D. Hanna proposed the fifth-iterate congruence in OEIS A396798 in June 2026. Dev D. Goyal’s October 2026 preprint records a complete solution in Corollary 3.2, page 7, and §4.4, page 10, and a companion formalization in §5, page 12. About this paper, page 13, credits ChatGPT with the proof strategy and Lean code under Goyal’s direction, and Claude Opus 5.5 with verification. The pinned TrureTuring proof derives the congruence by eliminating the source series using the fourth and eighth iterates modulo 8. The Lean4Human proof invokes that declaration by definitional equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3f9793292afef957a4964f31718175905d0792c109b0fb64ef7c2cd8fe2b7a98",
+  "repository": "lean4human/L4H-20261208-032922-C9E8-OEISA396798FifthIterateModEight",
+  "reviewer_operation": "site-review-5h1hn5UyLQ0qmnVorRvJLWNdJQ9iZbadtyfyfs4dKrs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript and published Chinese rendering reproduce the fifth-iterate clause. The step sends zero-constant series to zero-constant series and improves agreement below degree d to agreement below degree d+1. The stabilization defines a fixed point, and any zero-constant fixed point agrees with it in every degree. Its linear coefficient is 1 by the defining equation, so it lies in the normalized class of Lemma 4.1. The zero-constant integral solution is uniquely determined by the recurrence. Putting k = 5 into Goyal’s Corollary 3.2 gives 5^(n−1) plus 4 when n is 0 or 1 modulo 4. Since 5² is 1 modulo 8, this yields the four stated residues at n = 4j+2, 4j+3, 4j+4 and 4j+5. Divisibility of the difference expresses the same congruence over ℤ. The first covered degree is 2. Degrees 2, 3, 4 and 5 give 5, 1, 1 and 5. The coefficient of degree 1 is outside the quantifier, as is degree 0. At any n > 1, n−2 is a natural number with ordinary remainder modulo 4. Paul D. Hanna proposed the fifth-iterate congruence in OEIS A396798 in June 2026. Dev D. Goyal’s October 2026 preprint records a complete solution in Corollary 3.2, page 7, and §4.4, page 10, and a companion formalization in §5, page 12. About this paper, page 13, credits ChatGPT with the proof strategy and Lean code under Goyal’s direction, and Claude Opus 5.5 with verification. The pinned TrureTuring proof derives the congruence by eliminating the source series using the fourth and eighth iterates modulo 8. The Lean4Human proof invokes that declaration by definitional equality.",
+  "source_digest": "e6e2354ade4af693f9e6e54b6c525302525d0d615fcdb43e08e459b6ce6631df",
+  "target_id": "proposition"
+}
